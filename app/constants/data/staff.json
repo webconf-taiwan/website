@@ -239,6 +239,25 @@
           "href": "https://guiblogs.com/"
         }
       ]
+    },
+    {
+      "id": "staff-16",
+      "spec": "STAFF.16",
+      "name": "Shin",
+      "role": "AI 清潔工",
+      "photo": "/staff/photos/shin.webp",
+      "socials": [
+        {
+          "label": "Instagram",
+          "icon": "instagram",
+          "href": "https://www.instagram.com/penspulse"
+        },
+        {
+          "label": "個人網站",
+          "icon": "globe",
+          "href": "https://dev.penspulse.com/"
+        }
+      ]
     }
   ]
 }
