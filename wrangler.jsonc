@@ -13,8 +13,11 @@
 
   // 自訂網域。webconf.tw 這個 zone 跟這個 Worker 在同一個 Cloudflare 帳號，
   // deploy 時會自動建立 DNS 記錄並簽憑證，DNS 不需要手動加任何記錄。
-  // ⚠️ 正式站 webconf.tw 目前還在 Zeabur，切換之前不要把它加進來。
+  // 在 CI 部署時，這些 hostname 原本的 DNS 記錄會被直接取代（wrangler 非互動模式不會詢問）。
+  // www 由 server/middleware/canonical-host.js 301 轉回 apex。
   "routes": [
+    { "pattern": "webconf.tw", "custom_domain": true },
+    { "pattern": "www.webconf.tw", "custom_domain": true },
     { "pattern": "2026.webconf.tw", "custom_domain": true }
   ]
 
