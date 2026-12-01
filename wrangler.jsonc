@@ -11,10 +11,11 @@
   // 開了才看得到即時 log 與請求量，debug 會用到
   "observability": { "enabled": true },
 
-  // 自訂網域。jordanttc.com 已在 Cloudflare，deploy 時會自動建立 proxied CNAME 並簽憑證，
-  // DNS 不需要手動加任何記錄。
+  // 自訂網域。webconf.tw 這個 zone 跟這個 Worker 在同一個 Cloudflare 帳號，
+  // deploy 時會自動建立 DNS 記錄並簽憑證，DNS 不需要手動加任何記錄。
+  // ⚠️ 正式站 webconf.tw 目前還在 Zeabur，切換之前不要把它加進來。
   "routes": [
-    { "pattern": "webconf2026.jordanttc.com", "custom_domain": true }
+    { "pattern": "2026.webconf.tw", "custom_domain": true }
   ]
 
   // ─────────────────────────────────────────────────────────────
@@ -25,7 +26,7 @@
   // 寫在這裡只會被覆蓋並跳警告（nitropack presets/cloudflare/utils.mjs）。
   //
   // 環境變數也不寫在這裡。nuxt.config.ts 是在「build 階段」讀 process.env，
-  // 所以 APP_* 必須設在 Workers Builds 的 build variables，不是 Worker runtime vars。
+  // 所以 APP_* 設在 .github/workflows/deploy.yml 的 yarn build 步驟，不是 Worker runtime vars。
   // 尤其 APP_BASE_URL 漏設會讓 app.baseURL 變成字串 "undefined"，整站 404 且 build 不報錯。
   // ─────────────────────────────────────────────────────────────
 }

@@ -40,7 +40,9 @@ export default defineNuxtConfig({
     preset: 'cloudflare_module',
     cloudflare: {
       // 讓 build 產生 .output/server/wrangler.json 與 .wrangler/deploy/config.json，
-      // 根目錄的 wrangler.jsonc 會被讀進來合併。在 CF CI 會自動開啟，這裡寫死是為了本機行為一致。
+      // 根目錄的 wrangler.jsonc 會被讀進來合併。Nitro 只在 Workers Builds 上會自動打開，
+      // GitHub Actions 與本機都不會 —— 拿掉的話 deploy.yml 的 wrangler deploy 會改讀根目錄
+      // 沒有 main 的 wrangler.jsonc，失敗在「Missing entry-point」。
       deployConfig: true,
       nodeCompat: true
     },
