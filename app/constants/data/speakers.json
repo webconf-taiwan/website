@@ -737,6 +737,36 @@
       "skills": ["AI", "DevOps", "Backend"],
       "photo": "/speakers/photos/mike-hsu.webp",
       "show_on_home": false
+    },
+    {
+      "id": "ruddy-lee",
+      "name": "李智樺",
+      "org": "集英信誠",
+      "role": "顧問",
+      "bio": "有 40 餘年經驗的專業軟體工程顧問、Scrum 及看板課程教學的講師。曾擔任多家資訊公司的研發部經理。擅長新創公司的專案開發工作，著有精實開發與看板方法多本著作，為往返二岸的專業講師。",
+      "links": {
+        "facebook": "https://www.facebook.com/ruddyl.lee"
+      },
+      "tag": "Speaker",
+      "skills": ["Agile", "AI", "團隊管理"],
+      "photo": "/speakers/photos/ruddy-lee.webp",
+      "show_on_home": false
+    },
+    {
+      "id": "leo-liao",
+      "name": "Leo Liao 廖鴻林",
+      "org": "LINE Taiwan",
+      "role": "Software Engineer",
+      "bio": "一個喜歡探索、挑戰自我，也樂於嘗試不同可能性的人。相信生活不應該只有單一面向，除了工作，也持續投入運動、學習與生活中的各種體驗。身為前端工程師，相信工具的價值在於解決問題，而不是增加複雜度。討厭不必要的繁瑣與重複性工作，因此積極探索 AI 在工作中的應用，善用 AI 加速開發、提升產出效率，並思考如何讓 AI 真正融入工作流程，創造實際價值。比起停留在熟悉的領域，更喜歡保持好奇心，接觸新事物，讓自己持續成長。",
+      "links": {
+        "facebook": "https://www.facebook.com/leo.honglinliao",
+        "instagram": "https://www.instagram.com/leo__liaoo/",
+        "website": "https://honglin0822.medium.com/"
+      },
+      "tag": "Speaker",
+      "skills": ["AI", "軟體設計", "團隊管理"],
+      "photo": "/speakers/photos/leo-liao.webp",
+      "show_on_home": false
     }
   ]
 }
