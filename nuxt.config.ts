@@ -5,6 +5,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 import { site, sitemap } from './config/seo.config'
 import { AGENDA_LIST } from './constants/agenda'
 import { CONF_LINKS } from './constants/confLinks'
+import { MAP_INFO } from './constants/venue'
 
 // 議程卡片的講者頭像（AgendaCard 的 43×60 與 2x 的 86×120）。
 // 靜態部署只會產生預渲染 HTML 裡出現過的 /_ipx 網址，議程頁預設只渲染 12/12，
@@ -29,6 +30,13 @@ const speakerPhotoSources = [...new Set(
 const speakerDialogPhotoRoutes = speakerPhotoSources.flatMap(image =>
   [PLACEHOLDER_MODIFIERS, 's_350x498', 's_700x996'].map(modifiers => `/_ipx/${modifiers}${encodeURI(image)}`),
 )
+
+// 場域頁的平面圖（pages/venue.vue 的 1180×550 與 2x 的 2360×1100）。
+// 預渲染時只有預設的 HQ 在畫面上，其他棟要點分頁才在瀏覽器渲染，
+// 純靜態部署沒有 IPX 可以現場縮圖，那些網址上線後會 404，所以補進預渲染清單
+const venueMapRoutes = MAP_INFO
+  .filter(venue => venue.isAvailable && venue.image)
+  .flatMap(venue => ['s_1180x550', 's_2360x1100'].map(size => `/_ipx/${size}${encodeURI(venue.image)}`))
 
 // 歷屆回顧的封面圖沒指定尺寸（modifier 是 _），原圖在瀏覽器掛上後才抓，一樣只會在執行時現場處理
 const historyImageRoutes = CONF_LINKS.flatMap(link =>
@@ -236,6 +244,7 @@ export default defineNuxtConfig({
         ...agendaAvatarRoutes,
         ...speakerDialogPhotoRoutes,
         ...historyImageRoutes,
+        ...venueMapRoutes,
       ],
     },
     routeRules: {
