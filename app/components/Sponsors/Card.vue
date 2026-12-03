@@ -120,7 +120,8 @@ function syncDescriptionLayout() {
 a.sponsor-card-social:focus-visible { color: #7cc8f2; }
 
 @media (hover: hover) {
-  .sponsor-card a:hover, .sponsor-card-toggle:hover { color: #7cc8f2; }
+  /* 只給社交圖示與展開按鈕；logo 連結不變色（Monolab 的 mask logo 用 currentColor，會跟著變藍）。 */
+  a.sponsor-card-social:hover, .sponsor-card-toggle:hover { color: #7cc8f2; }
 }
 
 @media (min-width: 1024px) {

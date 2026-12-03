@@ -1,7 +1,7 @@
 name: Deploy 2026
 
-# push 到 2026 → build → 部署到 Cloudflare Worker「webconf-2026」（2026.webconf.tw）。
-# webconf.tw 正式站仍是 Zeabur 從同一個分支部署，這支 workflow 不會動到它。
+# push 到 2026 → build → 部署到 Cloudflare Worker「webconf-2026」
+# （webconf.tw、www.webconf.tw、2026.webconf.tw，網域設定在 wrangler.jsonc 的 routes）。
 on:
   push:
     branches:
@@ -40,7 +40,9 @@ jobs:
       - run: yarn build
         env:
           APP_BASE_URL: /
-          APP_URL: https://2026.webconf.tw
+          # 寫正式網域，不是這支 Worker 目前掛的 2026.webconf.tw：canonical、og、sitemap、llms.txt 都從這裡來，
+          # 2026.webconf.tw 的頁面因此會把正本指向 webconf.tw（2026 本身維持 noindex）
+          APP_URL: https://webconf.tw
           APP_TITLE: WebConf Taiwan 2026
           APP_DESC: WebConf Taiwan 2026
           APP_DEFAULT_LANG: zh-TW
