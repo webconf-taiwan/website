@@ -336,7 +336,7 @@ onBeforeUnmount(() => {
             <p data-reveal class="text-meta !normal-case text-pre-800">AGENDA<template v-if="session.slots.length"> · {{ dayText(session) }}</template></p>
 
             <div class="mt-5 lg:mt-8 lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-              <div data-reveal class="flex gap-2 max-lg:order-last max-lg:mt-5 lg:flex-col lg:items-start" :class="{ 'lg:hidden': !session.notes_url && !session.slides_url }">
+              <div data-reveal class="flex gap-2 mb-5 lg:mb-0 max-lg:order-last max-lg:mt-5 lg:flex-col lg:items-start" :class="{ 'lg:hidden': !session.notes_url && !session.slides_url }">
                 <a v-if="session.notes_url" :href="session.notes_url" target="_blank" rel="noopener noreferrer" class="flex h-8 w-[113px] items-center justify-center border border-accent-1 text-zh-btn font-medium text-pre-800 transition-colors hover:bg-accent-1/10">共筆文件</a>
                 <a v-if="session.slides_url" :href="session.slides_url" target="_blank" rel="noopener noreferrer" class="flex h-8 w-[113px] items-center justify-center border border-accent-1 text-zh-btn font-medium text-pre-800 transition-colors hover:bg-accent-1/10">投影片</a>
               </div>
