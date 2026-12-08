@@ -59,21 +59,12 @@
         "alt": "瓶蓋工廠全區鳥瞰圖：A1、A2、B、F、G、I、M 棟與大會報到處 HQ 的相對位置，北側是南港路二段，南側是市民大道八段"
       },
       {
-        "id": "b",
-        "code": "B",
-        "building": true,
-        "label": "交流攤位",
-        "src": "/figma/venue/map-b.svg",
-        "alt": "B 棟交流攤位平面圖（配置尚未定案）",
-        "pending": true
-      },
-      {
         "id": "i",
         "code": "I",
         "building": true,
-        "label": "休息區",
+        "label": "交流攤位、休息區",
         "src": "/figma/venue/map-i.svg",
-        "alt": "I 棟休息區平面圖"
+        "alt": "I 棟交流攤位與休息區平面圖：會眾休息區、講者 QA 區、贊助攤位、茶水間與洗手間"
       },
       {
         "id": "m",
