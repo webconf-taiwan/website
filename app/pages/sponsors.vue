@@ -148,7 +148,8 @@ usePageSeo('/sponsors')
 
 @media (min-width: 1024px) {
   .sponsors-directory--gpu { background: transparent; }
-  .sponsors-directory--gpu::before { background: rgb(0 0 0 / 35%); }
+  /* 粒子從照片牆延續下來，這裡不再蓋設計稿靜態底圖用的 35% 黑：會把整區粒子壓暗，並在區塊上緣切出一條明暗分界。 */
+  .sponsors-directory--gpu::before { content: none; }
   .sponsors-directory-inner { gap: 60px; padding: 60px 60px 120px; }
   .sponsors-page :deep([data-plate-body]) { position: relative; }
   .sponsors-page :deep([data-plate-body])::before,
