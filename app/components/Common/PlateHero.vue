@@ -51,11 +51,13 @@ const label = computed(() => props.ariaLabel || props.title)
       </p>
 
       <div class="flex h-[107px] w-full flex-col items-center gap-y-2">
-        <!-- 中英文同一個 h1（「VENUE 場域介紹」），各自一個 span 排版。中文 span 開頭補一個空白讓爬蟲讀成兩個詞
-             （要用 {{ ' ' }} 插值：直接寫空白或 &#32; 都會被 Vue 的空白壓縮吃掉；block 排版下看不到） -->
-        <h1 class="flex w-full flex-col items-center gap-y-2">
-          <span data-fade="in" data-plate-title-en class="block w-full text-center font-en-serif text-fs-en-hero-m font-normal italic leading-[77px] text-pre-800">{{ title }}</span><span v-if="subtitle" data-fade="in" class="block font-zh-serif text-fs-zh-h5-m font-medium leading-[22px] text-pre-800">{{ ' ' + subtitle }}</span>
-        </h1>
+        <!-- h1 只包中文副標（「場域介紹」）：頁面內容是中文，Google 會拿 h1 當搜尋結果標題，
+             英中混在同一個 h1 會顯示成「VENUE 場域介紹」。英文大字是裝飾性標題，改用 <p>
+             （外觀不變；.plate-hero :is(h1, p) 的 text-shadow 兩者都吃得到）。沒有副標的頁面才讓英文當 h1。 -->
+        <div class="flex w-full flex-col items-center gap-y-2">
+          <component :is="subtitle ? 'p' : 'h1'" data-fade="in" data-plate-title-en class="block w-full text-center font-en-serif text-fs-en-hero-m font-normal italic leading-[77px] text-pre-800">{{ title }}</component>
+          <h1 v-if="subtitle" data-fade="in" class="block font-zh-serif text-fs-zh-h5-m font-medium leading-[22px] text-pre-800">{{ subtitle }}</h1>
+        </div>
         <slot />
       </div>
     </div>
@@ -90,9 +92,10 @@ const label = computed(() => props.ariaLabel || props.title)
 
       <!-- ⚠️ 桌機這份不用 <h1>：手機與桌機兩個 section 都會 SSR 出來（只靠 CSS 隱藏），
            兩個都用 h1 的話爬蟲看到的是同一頁兩個 h1。role/aria-level 讓讀屏在桌機
-           （手機那份 display:none，讀不到）仍然拿得到頁面的一級標題。 -->
-      <p data-plate-title role="heading" aria-level="1" class="mt-4 flex flex-col items-center gap-y-2">
-        <span data-fade="in" class="block font-en-serif text-[72px] font-normal italic leading-[86px] tracking-[0.02em] text-pre-800">{{ title }}</span><span v-if="subtitle" data-fade="in" class="block font-zh-serif text-[22px] font-medium leading-[26px] tracking-[0.02em] text-pre-800">{{ ' ' + subtitle }}</span>
+           （手機那份 display:none，讀不到）仍然拿得到頁面的一級標題。
+           跟手機一致：一級標題只標在中文副標上；沒有副標才標在整個 <p>。 -->
+      <p data-plate-title :role="subtitle ? undefined : 'heading'" :aria-level="subtitle ? undefined : 1" class="mt-4 flex flex-col items-center gap-y-2">
+        <span data-fade="in" class="block font-en-serif text-[72px] font-normal italic leading-[86px] tracking-[0.02em] text-pre-800">{{ title }}</span><span v-if="subtitle" role="heading" aria-level="1" data-fade="in" class="block font-zh-serif text-[22px] font-medium leading-[26px] tracking-[0.02em] text-pre-800">{{ ' ' + subtitle }}</span>
       </p>
       <slot />
     </div>
