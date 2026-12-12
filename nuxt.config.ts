@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import path from 'node:path'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 // 全站 SEO 資料（站名、描述、各頁標題、哪些頁不收錄）的唯一來源，頁面端用 usePageSeo 讀同一份。
 // ⚠️ 用 readFileSync 而不是 import：nuxt dev 改 config 時是在「同一個 Node process」裡重載，
@@ -16,6 +16,32 @@ const noindexRules = Object.fromEntries(
   Object.entries(seo.pages)
     .filter(([, page]) => page.noindex)
     .map(([route]) => [route, { robots: false }])
+)
+
+// app/pages 底下的頁面全部預先產生（新增頁面會自動納入），除了 SSR_ONLY_PAGES。
+// ⚠️ 排除的是 setup 讀 route.query、而且會改變 SSR 輸出的頁（?debug、?mode、?effect…）：
+// 預先產生的 HTML 看不到 query，帶參數進來會 hydration 對不上。這幾頁是現場裝置／實驗頁，流量小，留在 Worker 即時渲染。
+// 動態路由（檔名含 [ ]）沒有固定網址，也不在這裡。
+const SSR_ONLY_PAGES = ['echo', 'wall', 'venue-cellular-lab']
+const prerenderRules = Object.fromEntries(
+  readdirSync(path.resolve(process.cwd(), 'app/pages'))
+    .filter(file => file.endsWith('.vue') && !file.includes('['))
+    .map(file => file.replace(/\.vue$/, ''))
+    .filter(name => !SSR_ONLY_PAGES.includes(name))
+    .map((name) => {
+      const route = name === 'index' ? '/' : `/${name}`
+      // ⚠️ 要併入 noindexRules 同一條路由的設定：routeRules 是物件展開，同 key 後面會整個蓋掉前面，
+      // 直接展開的話 /contact 等頁的 robots:false 會消失、變成可被收錄。
+      //
+      // ⚠️ 要收錄的頁必須在這裡標 site.indexable。能不能收錄原本是 runtime 依「請求網域」決定
+      // （下面 site.multiTenancy：只有 webconf.tw 可索引），但預先產生是 build 時跑的，
+      // 那時 WEB_SEARCH=NO、網域也不是 webconf.tw —— 不標的話 robots meta 會被寫死成
+      // noindex, nofollow，整站從搜尋結果消失（本機 build 實測過）。
+      // 靜態 HTML 每個網域拿到的都是同一份，2026／www 也會是 index；重複內容由 canonical
+      // （固定指向 APP_URL）與 runtime 的 robots.txt（那兩個網域仍是 Disallow）擋。
+      const rule = noindexRules[route] || { site: { indexable: true } }
+      return [route, { ...rule, prerender: true }]
+    })
 )
 
 // app.baseURL 需要結尾的斜線（'/'），但拼接資源路徑時要去掉，
@@ -50,6 +76,13 @@ export default defineNuxtConfig({
     // 邊緣自己會壓縮；開了只是讓 build 用 brotli 硬壓 40MB 的 mediapipe wasm/模型（實測多 30s～2min），
     // 還多上傳 57 個檔、29MB。
     compressPublicAssets: false,
+    prerender: {
+      // 預先產生的頁輸出成 agenda.html 而不是 agenda/index.html。
+      // Workers Static Assets 預設（auto-trailing-slash）遇到 agenda/index.html 會把 /agenda 307 到 /agenda/：
+      // canonical 與站內連結都是沒有斜線的，而且 public/_headers 的 /speakers/*、/sponsors/*
+      // （圖片目錄的 7 天快取）會連 /speakers/ 這個頁面一起套用。
+      autoSubfolderIndex: false
+    }
   },
 
   modules: [
@@ -129,7 +162,11 @@ export default defineNuxtConfig({
   // 寫在下面 app.head 的 meta。不再用 nuxt-og-image 依各頁自動產卡片圖。
   routeRules: {
     // 不收錄的頁（開發用、現場裝置、建置中）統一在 seo.json 的 pages[*].noindex 設定
-    ...noindexRules
+    ...noindexRules,
+    // 頁面在 build 時預先產生成靜態 HTML，由 Workers Static Assets 直接回應、不進 Worker。
+    // 原本每個請求都在 Worker 裡即時 SSR，活動當天流量大時撞到 Error 1102（Worker exceeded resource limits）。
+    // 資料全是 build 時就固定的 JSON（見 useSiteData.js），預先產生不會讓內容過期。
+    ...prerenderRules
   },
 
   app: {
