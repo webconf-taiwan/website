@@ -73,7 +73,7 @@
       "audience": "網站開發者",
       "takeaways": "思考 AI 運用的各種面向跟場景",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FglI0N080RzGY_uL6njgQZw",
-      "slides_url": ""
+      "slides_url": "https://slides.com/tonyq/agent-first-web"
     },
     {
       "id": "agenda-03",
@@ -106,7 +106,7 @@
       "audience": "具備軟體開發、系統架構或產品技術決策經驗的工程師、Tech Lead、Architect。適合正在評估 AI Agent、MCP、AI 功能產品化，或思考既有企業系統在 Agent 時代應如何演進的技術工作者。這 1、2 年或許你已經聽過不少 Agent、MCP 等相關技術，也實際接觸過各種 AI 開發工具與應用案例。這場分享希望再往前一步，從「技術能不能做」走到「產品應該怎麼做、架構該怎麼選、能力要開放到哪裡，以及當 Agent 真正開始操作系統後，權限與治理該如何重新設計」。如果你已經不滿足於只知道 Agent 怎麼串、MCP 怎麼接，而開始思考這些技術會如何真正改變既有產品與系統架構，這場分享也許會有一些方向。",
       "takeaways": "參與者將能從產品策略與系統架構兩個層面，建立一套面對 Agent 時代的產品演進思考框架。\n\n透過議程中的架構分析與設計觀點，理解產品從傳統 Application 走向 Agent-ready Product 時，產品邊界、Capability、Interface 與整合方式會發生哪些改變，並能辨識既有 API 與 Agent-facing Interface 在設計思維上的差異，以及 Agent 真正開始存取資料、呼叫工具、執行業務操作後，Identity、Delegation、Permission、Approval、Audit 與 Governance 所帶來的新架構挑戰。\n\n當 UI 不再是產品價值的唯一入口時，我的產品真正應該保留與強化的核心能力是什麼?",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FNJCAo3wXR_WV4BpI_3BY1w",
-      "slides_url": ""
+      "slides_url": "https://github.com/iangithub/my-share-asset/blob/main/%E7%95%B6%20Agent%20%E6%88%90%E7%82%BA%E5%8F%A6%E4%B8%80%E5%80%8B%20User%EF%BC%9AAI%20%E6%99%82%E4%BB%A3%E7%9A%84%E7%94%A2%E5%93%81%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%A7%8B.pdf"
     },
     {
       "id": "agenda-06",
@@ -161,7 +161,7 @@
       "audience": "Tech Lead、Engineering Manager、組織內的 AI 轉型負責人",
       "takeaways": "• 想要或是正在導入AI 轉型的朋友：如何開始、常見的挑戰、如何收斂及系統化 AI 應用\n• 已經導入在思考下一步的朋友：如何衡量導入成效、常見的 anti-pattern、怎麼持續優化",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2F3jEtQIj-Q6C_rkKJrO-y3A",
-      "slides_url": ""
+      "slides_url": "https://slides.com/jalex-chang/human-reinforced-ai-transformation"
     },
     {
       "id": "agenda-11",
@@ -200,7 +200,7 @@
       "audience": "工程師、技術管理者",
       "takeaways": "可以作為在企業內要推動或導入 AI 在寫程式的工程師或管理者一個參考的方向",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FHmjH0Vg_SRyimb4wL7g7Zw",
-      "slides_url": ""
+      "slides_url": "https://speakerdeck.com/neokn/ai-coding-agentic-coding"
     },
     {
       "id": "agenda-15",
@@ -244,7 +244,7 @@
       "audience": "• 每天用 AI 做研究、設計或產品決策的 PM、設計師與研究員。\n• 已經能獨當一面，卻開始覺得自己的判斷常被 AI 產出牽著走的工作者。",
       "takeaways": "• 分得出自己用了 AI，是變準了，還是只是變快了。\n• AI 給的答案看起來都對時，用一個問題讓自己不被說服。\n• 看清楚在 AI 時代，你的專業值錢在哪一步。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2Fmkjn1KzOQgGuii6f4MRfiQ",
-      "slides_url": ""
+      "slides_url": "https://www.facebook.com/share/p/1AMWdHBGu2/"
     },
     {
       "id": "agenda-20",
@@ -255,7 +255,7 @@
       "audience": "• Backend / Platform / DevOps 工程師，正在面對公司內部 AI 專案與工具快速增長的挑戰\n• 資安與 IT 治理人員，需要處理 AI Agent、CLI、MCP 帶來的身分認證與金鑰外洩風險\n• 技術主管與架構師，想在不扼殺創新速度的前提下，為 AI 生態系建立品質與資安底線",
       "takeaways": "• 看見湧現的真實樣貌：\n從兩年的實際數據，理解 AI 普及後專案數量與形式如何爆發，以及哪些風險會跟著被放大\n\n• 建立「規則勝過控制」的平台思維：\n了解為什麼面對快速增長的生態系，設計機制比要求自律更有效\n\n• 理解 AI Gateway 為何是企業的第一道防線：\n知道為什麼所有 AI 專案都應統一經過 AI Gateway 存取模型，以及它如何集中權限、用量與稽核，避免金鑰散落各處\n\n• 帶走機器身分治理的做法：\n掌握 Web Service、CLI、MCP Server 在無瀏覽器場景下的認證選型，以及 Token 可撤銷、可追溯的生命週期治理\n\n• 理解 Skill + MCP 的接入邊界：知道如何以 GitOps 管理 MCP 上架，並讓每個 Token 只能存取它該存取的服務\n\n• 獲得 AI 守門的落地路徑：\n學會在專案數量暴增時，如何用 AI Review 與自動修復循環守住品質與資安",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FIZJBVIMuSY-icl-jt-nYMA",
-      "slides_url": ""
+      "slides_url": "https://speakerdeck.com/appleboy/liang-nian-chang-chu-jin-500-ge-ai-zhuan-an"
     },
     {
       "id": "agenda-21",
@@ -321,7 +321,7 @@
       "audience": "正在把 AI Agent 做進產品、想讓使用者看得見、管得著、信得過的前端與全端工程師。",
       "takeaways": "掌握一套讓 AI Agent 的執行過程對使用者可見、可控、可信的前端設計與實作方法，並透過真實案例的重構歷程，理解這些方法如何落地。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FPYg_V5isRLakAYx6q3wOxw",
-      "slides_url": ""
+      "slides_url": "https://www.cythilya.tw/2026/12/12/how-agentic-ai-rewrites-frontend/"
     },
     {
       "id": "agenda-28",
@@ -343,7 +343,7 @@
       "audience": "Web 開發者及 AI 工程師",
       "takeaways": "認識 AI 搜尋系統的檢索、重排與決策技術，了解如何評估搜尋品質，並根據實際需求選擇合適的技術方案。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FIrF7il_1RUurHEKhDMtaiQ",
-      "slides_url": ""
+      "slides_url": "https://ihower.tw/presentation/retrieval.html"
     },
     {
       "id": "agenda-30",
@@ -354,7 +354,7 @@
       "audience": "後端與前端工程師、產品經理，喜歡做出被稱讚的產品的人，想一個人做出完整產品的開發者。",
       "takeaways": "針對產品迭代上，我是如何發現問題，提出一個有趣的解法，並且一年一年的改變。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FO45XsBv1QG2RjLDPxYRhoA",
-      "slides_url": ""
+      "slides_url": "https://ixi.tw/f/261215-Baishatun/2026.zip"
     },
     {
       "id": "agenda-31",
@@ -365,7 +365,7 @@
       "audience": "關注 AI Agent 與前端標準演進的前端工程師、全端工程師與架構師。",
       "takeaways": "• 建立完整的 Agent-Ready Web 架構觀念\n• 理解 W3C WebMCP 的運作原理、生命週期管理與 WebMCP 最新生態支援現況\n• 落實 AI 時代的前端資安治理",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2F_XALo9K4Rrqt9Q3-T5r17A",
-      "slides_url": ""
+      "slides_url": "https://webconf-2026-webmcp.vercel.app/"
     },
     {
       "id": "agenda-32",
@@ -448,7 +448,7 @@
       "audience": "具備基本 Web 開發經驗的前端、後端及全端工程師，以及對 API 整合、開放架構與跨領域應用有興趣的軟體開發者。不需要具備醫療資訊或 FHIR 背景",
       "takeaways": "聽完能理解 SMART on FHIR 如何運作、Web App 如何安全取得醫療資料，以及如何從一個真實需求開始打造醫療應用，而不是只認識一套規格",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FW5apJ-vTRmuDny2dnx4vLQ",
-      "slides_url": ""
+      "slides_url": "https://nicklecheng.turbos.tw/slides/app"
     },
     {
       "id": "agenda-40",
@@ -481,7 +481,7 @@
       "audience": "適合產品開發團隊與 AI Builder，包含開發者、產品經理、設計師與決策者。",
       "takeaways": "• 如何用 AI 達成你真正想要的人生目標\n• 團隊如何在資料管理上協作\n• 導入 Data Agent 前的資料管理基本功",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2F56neucgwTHyhNhbLCfIOjQ",
-      "slides_url": ""
+      "slides_url": "https://drive.google.com/file/d/1jphrjhja3r_O9UM_Cc7ga8KSoGNoGIju/view"
     },
     {
       "id": "agenda-43",
@@ -492,7 +492,7 @@
       "audience": "受到 AI 影響的開發者、軟體工程師、技術主管，以及身處軟體開發維運團隊內的每一份子。",
       "takeaways": "初識 Agentic DevOps、Software Factory 背後不變的東西。\n\n認識為什麼 AI 很快，但軟體交付卻不一定變快，工程師該關心什麼。反思幾個經典思維是否仍適用在 AI Agent 時代。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FfiQGsqE2SEi0zwtSCMwsBA",
-      "slides_url": ""
+      "slides_url": "https://speakerdeck.com/cheng_wei_chen/code-bu-yong-ni-xie-liao-ran-hou-ni-agent-hen-xin-wen-ti-hen-lao-gong-kai-ban"
     },
     {
       "id": "agenda-44",
@@ -547,7 +547,7 @@
       "audience": "",
       "takeaways": "",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2F8lUr2IgwRROtultNpn2icQ",
-      "slides_url": ""
+      "slides_url": "https://onedrive.live.com/?id=%2Fpersonal%2F68b24674607c69d9%2FDocuments%2F1212%20webconf%202026&listurl=%2Fpersonal%2F68b24674607c69d9%2FDocuments&ithint=folder&e=ghxaI7&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvYy82OGIyNDY3NDYwN2M2OWQ5L0lnRFpPYnVYcnZPMlRKc0s2MExSdHU0ZEFSSHlBNTZlelV2c2tLOEF6bERCQUFnP2U9Z2h4YUk3&ga=1"
     },
     {
       "id": "agenda-49",
