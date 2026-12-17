@@ -95,7 +95,7 @@
       "audience": "AI 開發者，要支付 AI 費用的單位",
       "takeaways": "糾正對於 Tokens 節費的錯誤觀念，以及掌握 Tokens 節費的診斷技術以及可落地、可持續的節費對策",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2F1snPkAYrQS2hF4T2yQtNAA",
-      "slides_url": ""
+      "slides_url": "https://drive.google.com/file/d/1YPMnm8ApCw8b-iUMpLK2cbYmOlIbusvB/view?usp=sharing"
     },
     {
       "id": "agenda-05",
@@ -139,7 +139,7 @@
       "audience": "• 已經有自動化測試、也開始用 AI 產測試，卻說不清這些測試到底守住了什麼的開發者\n• 手動或探索出身、正在思考自己在 AI 時代還剩下什麼價值的測試人員\n• 對軟體品質有興趣、想知道 AI 之後測試角色會怎麼變的人",
       "takeaways": "• 重新理解「測試」：它不是驗證答案的活動，而是一種懷疑與判斷的能力\n• 一種面對 AI 產出的態度：先懷疑再採用，知道什麼該交出去、什麼要留在自己手上\n• 一種與 AI 協作的探索方式：讓 AI 分擔操作與記錄，讓人專注在方向與判斷",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FVTLUSpMiStmcGFufhv72Hg",
-      "slides_url": ""
+      "slides_url": "https://drive.google.com/file/d/1aoqES85xWgqCqS8fTICVRR7e0D_5vnOV/view?usp=sharing"
     },
     {
       "id": "agenda-09",
@@ -211,7 +211,7 @@
       "audience": "人人都可以",
       "takeaways": "工程師的下一步，你該追求的目標是什麼",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FEvkDFVkxTBaSgAoY4fw06Q",
-      "slides_url": ""
+      "slides_url": "https://docs.google.com/presentation/d/1sqi4cpqJL7jgpPEDrBGmUEqdI6RVPJx1_gYVJgdG_hQ/edit?usp=sharing"
     },
     {
       "id": "agenda-17",
@@ -387,7 +387,7 @@
       "audience": "正在或準備串接 AI agent 的前端工程師：已經會用 React 這類框架打 API，但第一次面對串流、工具呼叫與人工確認，不確定前端要扛起哪些責任。\n\n沒有前端經驗、但正在開發 AI agent 的工程師：熟悉模型與工具呼叫，希望 agent 不只能運作，還能帶給使用者流暢、可預期的體驗，想知道後端該提供哪些資訊，前端才有辦法呈現好。\n\n對 AI 時代前端定位感到不安的工程師：想知道當 AI 能寫元件之後，前端還有哪些難以被取代的專業。",
       "takeaways": "前端工程師\n• 掌握 agent 的事件結構，能把思考、工具呼叫與執行結果一步步呈現在畫面上。\n• 能實作 Human in the Loop 與頁面情境感知，讓 agent 真正融入產品。\n\n開發 AI agent 的工程師\n• 知道前端需要哪些事件與資訊，才能把 agent 的執行過程清楚呈現給使用者。\n\n對前端定位感到不安的工程師\n• 理解 AI 能產生元件，但協定與互動層的設計，才是前端在 AI 時代的新戰場。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FskWnpXILT3201qLNHUaezg",
-      "slides_url": ""
+      "slides_url": "https://pjchender.dev/blog/webconf-2026-frontend-agent/"
     },
     {
       "id": "agenda-34",
@@ -514,7 +514,7 @@
       "audience": "正在做、或即將要做 AI Agent 相關功能的前後端工程師。也包括網站、API 現在還沒被 Agent 讀，但未來很可能會的人。不需要資安背景，你的AI能看懂一般程式碼就夠了。",
       "takeaways": "知道自己的網站、API 回應、工具輸出會變成 Agent 的輸入，而 Agent 分不清楚資料和指令，所以這些地方現在也是攻擊面。\n\n看過一次真的攻擊：同一份被動過手腳的內容，一個 Agent 照做了，另一個被擋下來。\n\n帶走一個可以實作的防護位置：別讓模型自己判斷該不該做，把關卡放在模型外面——要連去哪裡、要寄給誰、下一步要做什麼，用程式碼決定。",
       "notes_url": "https://hackmd.io/@webconf/S1trYGikXx/%2FtYMG11V4RFWftoH8LLtuEA",
-      "slides_url": ""
+      "slides_url": "https://drive.google.com/file/d/1oilar47h-LlY5BuVKOtaRd9KcWxiSuGj/view?usp=sharing"
     },
     {
       "id": "agenda-46",
